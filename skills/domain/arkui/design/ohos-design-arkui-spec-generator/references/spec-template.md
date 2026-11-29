@@ -33,6 +33,8 @@ Use this H1/H2/H3 structure to generate the spec file. Reference implementation:
 ## context-references
 ```
 
+> **静态扫描门禁（必读）：** 规格仓库对每个生成的 spec 跑自动化评估器（结构/追溯/引用/占位四族规则）。本章各节的"表头字符串"与下方"用户故事格式"是扫描器逐字匹配的硬约束；完整门禁规则（含源码引用规范与自查方法）见 [`static-scan-rules.md`](static-scan-rules.md)，生成前必须通读。
+
 ## Per-chapter content notes
 
 ### 概述
@@ -41,7 +43,7 @@ Table form with these fields: 特性名称, 特性编号, 所属 Epic, 优先级
 ### 本次变更范围（Delta）
 > 存量特性（lineage: new-on-legacy / bugfix-on-feature）填写本节。全新特性（lineage: new）可跳过。
 
-Table columns: 类型 (ADDED/MODIFIED/REMOVED) | 内容 | 说明.
+Table columns (exact header, scanner-checked): 类型 | 内容 | 说明 — 类型 ∈ {ADDED, MODIFIED, REMOVED}.
 
 ### 输入文档
 List the corresponding requirement doc, design doc, and source-locator file paths.
@@ -49,21 +51,38 @@ List the corresponding requirement doc, design doc, and source-locator file path
 > 需求基线、不涉及项、受影响子系统与仓库详见 proposal.md，本文档不重复摘录。design.md 与本文档并行产出，互不依赖。
 
 ### 用户故事 (US)
-Each US contains:
-- Role / Want / Value (As a / I want / So that)
-- AC table with columns: AC编号 | 验收标准 | 类型
-  - 类型 values: 正常 / 异常 / 边界
+Each US contains **exactly three bolded lines** after the heading (scanner-matched, see SPEC-STRUCT-USER-STORY-001):
+
+```
+### US-N: <story title>
+
+**作为** <role>
+**我想要** <capability>
+**以便** <value>
+```
+
+- English "As a / I want / So that" bullet lists do NOT match the scanner — always emit the three bolded Chinese lines, in this order, non-empty.
+- Then the AC table with columns: AC编号 | 验收标准 | 类型
+  - 类型 values: 正常 / 异常 / 边界 / 恢复
   - Each AC uses WHEN/THEN format describing one verifiable behavior
 - AC IDs must be referenceable from "验证映射", "规则定义", and "行为场景"
 
 ### 验收追溯
-Table columns: AC | 关联规则 | 关联 Task | 验证方式 | 证据.
+Table columns (exact header, scanner-checked): **AC编号** | 关联规则 | 关联 Task | 验证方式 | 证据.
+
+Traceability closure requirements (TRACE-* rules):
+- **Every rule** in 规则定义 must appear in at least one row's 关联规则 column — no orphan rules
+- ID ranges (`AC-1.1~1.5`, `R-1~5`) are forbidden in any table cell — enumerate explicitly (`AC-1.1, AC-1.2, ...`)
+- 证据 column: full repo-relative `path:start-end` citations (see [`static-scan-rules.md`](static-scan-rules.md) §6)
+- 关联 Task: use the Task IDs declared in design.md 后续 Task 拆分, or "已有实现补录" for backfill specs
 
 ### 规则定义
 
 > **统一规则表，取消 FR/BR/EX/RC 四分类。** 类型标签：**行为**（正常路径下的系统行为）、**边界**（输入/状态的临界点）、**异常**（非法输入或异常状态的处理）、**恢复**（系统异常后的恢复策略）。
 
-Table columns: 规则ID (R-N) | 类型 (行为/边界/异常/恢复) | 触发条件 | 预期行为 | 边界/约束 | 关联AC.
+Table columns (exact header, scanner-checked): 规则ID (R-N) | 类型 (行为/边界/异常/恢复) | 触发条件 | 预期行为 | 边界/约束 | 关联AC.
+
+> The 关联AC column must be filled for every rule (never `—` when the rule is not otherwise linked from a trace row) — orphan rules are a gate error (TRACE-RULE-ORPHAN-001).
 
 **规则质量要求（每条规则必须满足）：**
 1. **触发条件可复现** — 给出具体输入值或操作步骤，不允许"某些情况下"
@@ -73,7 +92,9 @@ Table columns: 规则ID (R-N) | 类型 (行为/边界/异常/恢复) | 触发条
 5. **无重叠冲突** — 两条规则的触发条件不能覆盖同一输入范围且预期行为矛盾
 
 ### 验证映射
-Table columns: 编号 | 对应规格项 | 验证方式 | 验证重点.
+Table columns (exact header, scanner-checked): 编号 | 对应规格项 | 验证方式 | 验证重点.
+
+> 对应规格项 must cover **every AC** explicitly (enumerate — no ranges), otherwise TRACE-AC-NO-VM-001 fires. Bind executable assets where they exist (test file paths, build targets); for not-yet-existing tests write "现无专用 ut；规划于 … 新增（测试补录任务）" — never "待补充".
 
 ### API 变更分析
 > 涉及 API 变更时必填。
@@ -186,8 +207,8 @@ Feature: [特性名称]
 ```
 
 ### Spec 自审清单
-Checkbox list:
-- [ ] 无"待定""TBD""TODO"等占位符
+Checkbox list — **every item must be emitted as `[x]` and actually hold true** (unchecked `[ ]` items in a Baselined spec are a gate finding, HYGIENE-UNCHECKED-AUDIT-001):
+- [x] 无"待定""TBD""TODO"等占位符
 - [ ] 所有 AC 使用 WHEN/THEN 格式，可独立测试
 - [ ] 范围边界明确（做什么/不做什么清晰）
 - [ ] 无语义模糊表述（"快速""稳定""尽可能"等）
@@ -209,6 +230,8 @@ context-queries:
 - AC ID format: `AC-<US-number>.<index>`, e.g. `AC-1.3`
 - Rule ID format: `R-<number>`, e.g. `R-1` (sequential, no FR/BR/EX/RC prefix)
 - All numbers (line numbers, version numbers, API IDs) must be real — no placeholders
-- All source references must trace to actual `frameworks/...` or `interfaces/...` paths and line numbers
+- All source references must be **full repo-relative paths from the ace_engine root** (e.g. `frameworks/core/pipeline_ng/pipeline_context.cpp:1290-1502`) with `grep -n`-verified line numbers — bare basenames (`pipeline_context.cpp:100`) and partial prefixes (`adapter/rosen_render_context.cpp`) are gate errors; full citation rules in [`static-scan-rules.md`](static-scan-rules.md) §6
+- No placeholder vocabulary anywhere in a Baselined spec: 待补充 / TODO / TBD / 待定（含引号内引用）；not-yet-existing tests use the 测试补录任务 phrasing instead
+- No ID ranges (`AC-x.y~x.z` / `R-n~m`) in any table cell — enumerate explicitly
 - Use `|` for table column alignment — no HTML
 - Half-width punctuation in code/identifiers; Chinese characters are fine in narrative text
