@@ -113,6 +113,8 @@ ADR table — columns: 决策 ID | 问题 | 推荐方案 | 探索过的替代方
 
 Initial ADRs are numbered `ADR-1, ADR-2, ...` (baseline decisions). Decisions added later by subsequent Feats use `ADR-FX-N` (e.g. `ADR-F2-1` is the first decision of Feat-02).
 
+Each ADR table row references **exactly one** decision ID in the 决策 ID column — merged IDs like `ADR-1/ADR-2` or annotated IDs like `ADR-7（Surface 双路径）` are gate findings (DESIGN-STRUCT-ADR-ID-001). This also applies to any helper table that mirrors the 决策 ID column (e.g. an ADR verification-entry table).
+
 > 标准及以上复杂度：每个关键决策至少记录 2-3 个探索过的替代方案及取舍理由。简单变更可只填推荐方案。
 
 ### 设计骨架

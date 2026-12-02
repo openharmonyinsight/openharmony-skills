@@ -10,7 +10,7 @@ New feature content **must never** open a new `## Feat-XX 详细设计` top-leve
 | Feature goal | `## 需求基线` table → 补充说明 row | Append `；（Feat-XX）<goal description>` to the existing value |
 | Newly involved source modules | `### 涉及仓和模块` table | Append new rows with 补充架构说明 prefixed by `（Feat-XX）` |
 | Call chain layers | `### 调用链层级分析` table | Append new rows for layers not yet covered; annotate existing rows with `（Feat-XX）<additional impact>` in 修改类型 column |
-| ADR decisions | `## 关键设计决策` table | Append `ADR-FX-N` rows right after existing ADR-N entries |
+| ADR decisions | `## 关键设计决策` table | Append `ADR-FX-N` rows right after existing ADR-N entries — one single decision ID per row, never merged (e.g. ❌ `ADR-1/ADR-2`) |
 | Architecture diagram | `### 架构图` subsection | Below the existing ``` block, add `#### <name> 架构图（Feat-XX）` subheading + a new ``` block |
 | Data model | `### 数据模型设计` subsection | Below the existing ```cpp block, add `#### <name> 数据模型（Feat-XX）` subheading + new ```typescript / ```cpp blocks |
 | API signatures & permissions | `## API 签名、Kit 与权限` table | Append new API rows; 新增/变更/废弃 sub-tables as applicable |

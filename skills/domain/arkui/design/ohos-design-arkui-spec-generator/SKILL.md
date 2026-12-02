@@ -13,7 +13,7 @@ metadata:
   stage: design
   domain: arkui
   capability: spec-generator
-  version: 0.1.0
+  version: 0.2.0
   status: trial
   tags:
     - arkui
@@ -139,6 +139,7 @@ Ask which findings should be emphasized in the spec (per "Questioning discipline
 ### Step 4: Generate the spec document
 
 **MANDATORY — READ ENTIRE FILE**: Before writing any spec content, read [`references/spec-template.md`](references/spec-template.md) completely — the chapter skeleton has per-chapter content requirements that are NOT reproduced here.
+**MANDATORY — READ ENTIRE FILE**: Also read [`references/static-scan-rules.md`](references/static-scan-rules.md) completely — it defines the automated-gate (spec_eval) constraints on user-story format, table headers, traceability closure, and source citations. Generated specs that violate them fail the CI gate even when the content is accurate.
 **Do NOT load** `design-doc-init.md` or `design-doc-merge.md` at this step.
 
 Write `specs/<func-domain>/Feat-XX-<name>-spec.md`. Required content:
@@ -153,6 +154,7 @@ Write `specs/<func-domain>/Feat-XX-<name>-spec.md`. Required content:
 - Multi-device adaptation declaration (多设备适配声明: behavior differences by device type)
 - Global feature impact (全局特性影响: accessibility, dark mode, multi-window, etc.)
 - Behavior scenarios (Gherkin — use for L2+ complexity; L1 uses 接口规格→行为场景 table instead)
+- Static-gate compliance: user stories as **作为/我想要/以便** three-line blocks; 验收追溯/验证映射/规则定义 exact table headers with full AC↔Rule↔VM closure (no ID ranges); every source citation a full repo-relative `path:start-end` verified in-bounds; no 待补充/TODO/TBD/待定 anywhere; self-audit checklist fully checked — details and the citation self-check procedure in `static-scan-rules.md`
 
 ### Step 5: Handle design.md (**critical step**)
 
@@ -210,6 +212,7 @@ Merge checklist:
   ```
   If `--check` fails after status update, the most likely cause is a `spec:` path in `features.yaml` that doesn't match the actual filename on disk — fix and re-run.
   If `validate_specs.py` fails, read the reported file/path and repair the spec content, registry metadata, or generated index/source mismatch it identifies; then re-run `python3 tools/validate_specs.py` until it passes. Do not declare the spec workflow complete while validation errors remain.
+- **Citation self-check (gate pre-flight)**: run the citation-resolution checker from the `spec-eval-optimize` skill (`scripts/check_citations.py`) over the generated spec + design with `ACE_ROOT` pointing at the current ace_engine checkout; fix every NOT-FOUND / OUT-OF-RANGE (see `static-scan-rules.md` §6.6). This mirrors the CI gate's REF-* rules — a spec that passes `validate_specs.py` can still fail the gate on unresolved citations.
 
 - Verify every `design.md` on disk is registered in `functions.yaml` and every `Feat-*.md` on disk is registered in `features.yaml`
 
@@ -237,6 +240,14 @@ Merge checklist:
 ❌ Hand-editing `specs/index.md` — it is generated output; edit `registry/functions.yaml` and `registry/features.yaml` instead, then run `python3 tools/generate_index.py`
 ❌ Skipping `python3 tools/generate_index.py --check` before declaring Step 6 complete
 ❌ Skipping `python3 tools/validate_specs.py` before declaring Step 6 complete, or reporting completion without fixing validation errors
+❌ Writing user stories as English "As a / I want / So that" bullets — the scanner requires the three bolded Chinese lines **作为**/**我想要**/**以便** in order (SPEC-STRUCT-USER-STORY-001)
+❌ Emitting the 验收追溯 header with `AC` instead of the exact `AC编号 | 关联规则 | 关联 Task | 验证方式 | 证据` — a non-standard header also silently disables traceability checking, deferring errors to the semantic stage
+❌ Writing ID ranges (`AC-1.1~1.5`, `R-1~5`) in any table cell — always enumerate explicitly (TRACE-RANGE-ID-001)
+❌ Leaving rules unlinked in the 验收追溯 关联规则 column, or ACs without a 验证映射 row — orphan rules/ACs are gate errors
+❌ Citing source files by bare basename (`pipeline_context.cpp:100`) or partial prefix (`adapter/rosen_render_context.cpp`) — always full repo-relative paths (REF-AMBIGUOUS/REF-NOT-FOUND-001)
+❌ Replacing only one endpoint of a cited line range when updating numbers — inverted ranges like `1290-1125` are gate errors; update `start-end` pairs together
+❌ Leaving `待补充`/`TODO`/`TBD`/`待定` anywhere in a Baselined spec (including VM cells and quoted notes), or emitting unchecked `[ ]` self-audit items (HYGIENE-*001)
+❌ Merging ADR IDs in any 决策 ID table cell (`ADR-1/ADR-2（…）`) — each row references exactly one declared ADR ID (DESIGN-STRUCT-ADR-ID-001)
 
 ## Conflict resolution
 
