@@ -152,7 +152,7 @@ scripts/scan_cpp_size.py <path> [options]
 | WHEN | 5 条触发场景（check file sizes/find oversized functions/detect circular dependencies/analyze code complexity/find code smells/identify maintainability issues） | 场景充分 ✓ |
 | KEYWORDS | security, code-check, cpp, code-quality, circular-dependencies | 关键词适中 ✓ |
 
-**扣分**：description 未说明"支持单个文件或整个目录扫描"（在正文中），但已在描述中覆盖核心场景。metadata.tags 与 website metadata 一致 ✓
+**扣分**：description 未说明"支持单个文件或整个目录扫描"（在正文中），但已在描述中覆盖核心场景。
 
 ### D5：渐进式披露（11/15）— 合格
 

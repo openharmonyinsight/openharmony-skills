@@ -162,7 +162,7 @@ ohos-design-architecture-evidence-query/
 - 正文预算改成只数**正文**（≤175 行，当前 173 行）：治理元数据不是给 Agent 读的
   指令，把它算进正文预算只会逼人删判断依据。
 - 实测 `skill-creator` 的 `scripts/quick_validate.py`：`Skill is valid!`；
-  PyYAML 解析 frontmatter 与网站元数据 YAML 均通过。
+  PyYAML 解析 `SKILL.md` 的 Front Matter 通过。
 
 评估改为**三臂真跑**（见 `evals/README.md`）：
 

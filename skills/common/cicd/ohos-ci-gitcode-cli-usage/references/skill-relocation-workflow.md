@@ -31,8 +31,7 @@ find skills -maxdepth 1 -type d | sort   # root-level entries that are not commo
    - `evals.json` `skill_name` field
    - `evals/README.md` workspace names and any old-name references
    - SKILL.md frontmatter `name`, references to own path
-4. Add/align `metadata/website/skills/<name>.yaml` (website registration). Copy structure from a sibling skill's yaml; ensure `id`, `category.scope/stage/domain/capability`, `status.version/maturity` match SKILL.md frontmatter.
-5. If SKILL.md lacks a `metadata:` block in frontmatter, add one (author/scope/stage/domain/capability/version/status/tags).
+4. If SKILL.md lacks a `metadata:` block in frontmatter, add one (author/scope/stage/domain/capability/version/status/tags).
 
 ## Frontmatter YAML pitfalls
 
@@ -55,10 +54,9 @@ find skills -maxdepth 1 -type d | sort   # root-level entries that are not commo
 rg -n "skills/ohos-dev-graphics-pixel-tests-generator|ohos-dev-napi-memory-leak-detection" --glob '*.md' --glob '*.json' --glob '*.yaml' .
 # 2. Frontmatter parse:
 python3 -c "import yaml; d=yaml.safe_load(open('.../SKILL.md').read().split('---')[1]); print(d['metadata'])"
-# 3. website yaml vs frontmatter 7 fields (id/scope/stage/domain/capability/version/status)
-# 4. rename detection:
+# 3. rename detection:
 git diff --name-status -M origin/release...HEAD   # expect R100/R098, no accidental A/D pairs
-# 5. JSON valid: jq -e . evals.json
+# 4. JSON valid: jq -e . evals.json
 ```
 
 ## Commit hygiene

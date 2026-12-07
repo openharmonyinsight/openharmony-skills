@@ -27,17 +27,12 @@ skills/
 
 [openharmony-skills-namespace-and-placement-spec.md](openharmony-skills-namespace-and-placement-spec.md)
 
-网站展示、搜索和详情页生成遵守网站展示元数据规范：
-
-[openharmony-skills-website-metadata-spec.md](openharmony-skills-website-metadata-spec.md)
-
 核心约定：
 
 ```text
 公共能力：skills/common/<stage>/<skill-name>/
 领域能力：skills/domain/<namespace-domain>/<stage>/<skill-name>/
 Skill name：ohos-<stage>-<domain>-<capability>
-网站展示源数据：metadata/website/skills/<skill-name>.yaml
 ```
 
 示例：
@@ -55,7 +50,7 @@ skills/domain/arkui/development/ohos-dev-arkui-component-development/
 2. 强依赖具体框架、子系统或领域工具链的能力放入 `skills/domain/`。
 3. Skill 机器名必须以 `ohos-` 开头，并在仓库内全局唯一。
 4. Skill 机器名中的 `capability` 必须使用动名词短语或名词短语。
-5. `SKILL.md` 顶层只放 `name` 和 `description`，`metadata.scope`、`metadata.stage`、`metadata.domain`、`metadata.capability` 必须与目录位置和 Skill 机器名一致。
+5. 按本仓库入库规范，`SKILL.md` 的 YAML Front Matter 顶层有且仅有 `name`、`description` 和 `metadata`。OpenHarmony 扩展字段统一放在 `metadata` 下，其中 `scope`、`stage`、`domain`、`capability` 必须与目录位置和 Skill 机器名一致。参见 [C++ 编码风格 Skill 示例](skills/common/development/ohos-dev-cpp-coding-style/SKILL.md)。
 
 ## 单个 Skill 推荐结构
 
@@ -69,8 +64,6 @@ skills/domain/arkui/development/ohos-dev-arkui-component-development/
 ```
 
 `SKILL.md` 是必需文件，供 Agent 加载。`README.md`、`references/`、`examples/` 和 `evals/` 根据 Skill 复杂度补充。
-
-网站展示源数据不放入单个 Skill 目录，统一维护在 `metadata/website/skills/<skill-name>.yaml`，避免网站展示信息与 Agent 能力包结构耦合。
 
 ## 入库检查
 

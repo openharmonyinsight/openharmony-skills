@@ -40,8 +40,7 @@
 | 5 | 有效 YAML Front Matter | Pass | 同 A.5 |
 | 6 | description 说明触发场景 | Pass | 同 A.6 |
 | 7 | 元数据字段与目录和 name 一致 | Pass | `metadata.scope=common`（=一级命名空间）、`stage=design`（=阶段目录）、`domain=architecture`、`capability=evidence-query`（=name 中的两段）、`author=openharmony`、`version=3.1.0`、`status=trial`；顶层只有 `name`/`description`/`metadata` |
-| 8 | 网站展示元数据 | Pass | `metadata/website/skills/ohos-design-architecture-evidence-query.yaml`（`schemaVersion: 1`，`category`/`status` 与 `SKILL.md` 一致，PyYAML 解析通过） |
-| 9 | 阶段目录名用完整名称 | Pass | 目录为 `design`（规范 §7：`design` 阶段目录名即 `design`） |
+| 8 | 阶段目录名用完整名称 | Pass | 目录为 `design`（规范 §7：`design` 阶段目录名即 `design`） |
 
 ## C. 入库要求（主分支 README「入库要求」1–5）
 

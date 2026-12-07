@@ -67,7 +67,7 @@ Load references only when needed:
 | Repo discovery (search by partial name, explore user/org repos) | Read `references/extended-commands.md` → "Repo Discovery Tips" section. Use `--json` + Python filtering — `oh-gc search repos` often fails. |
 | Adding/removing repo collaborators, checking permission levels | Read `references/extended-commands.md` → "Collaborators" section. **Critical: `--permission admin` grants Maintainer(40), NOT Owner(50)** — there is no oh-gc flag reaching Owner level; `collaborator list` also mislabels non-Owners as `none`. See the Collaborators pitfalls. |
 | Repo directory hygiene / merge planning (numbered report repos, e.g. ai-code-harness-7.0) | Read `references/repo-hygiene-merge-planning.md`. |
-| Skills-repo relocation / misplaced-skill fixes (openharmony-skills structure moves, website yaml registration, frontmatter YAML block scalar) | Read `references/skill-relocation-workflow.md`. |
+| Skills-repo relocation / misplaced-skill fixes (openharmony-skills structure moves, frontmatter YAML block scalar) | Read `references/skill-relocation-workflow.md`. |
 
 ## Default Workflow
 
